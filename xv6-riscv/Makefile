@@ -146,6 +146,9 @@ UPROGS=\
 	$U/_grind\
 	$U/_wc\
 	$U/_zombie\
+	$U/_trace\
+	$U/_run\
+	$U/_pingpong\
 	$U/_find\
 	$U/_mystat\
 	$U/_args\

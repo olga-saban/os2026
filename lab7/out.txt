@@ -1,0 +1,8 @@
+total 60
+-rw-r--r-- 1 vboxuser vboxuser     0 Nov 24 00:09 out.txt
+-rwxrwxr-x 1 vboxuser vboxuser 70824 Nov 24 00:09 redirect
+-rw-rw-r-- 1 vboxuser vboxuser   703 Nov 24 00:09 redirect.c
+-rwxrwxr-x 1 vboxuser vboxuser 70928 Nov 23 23:45 run
+-rw-rw-r-- 1 vboxuser vboxuser   938 Nov 23 23:46 run.c
+-rwxrwxr-x 1 vboxuser vboxuser 70976 Nov 24 00:06 zombie
+-rw-rw-r-- 1 vboxuser vboxuser   953 Nov 24 00:05 zombie.c
