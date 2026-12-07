@@ -43,4 +43,7 @@ entry("sbrk");
 entry("pause");
 entry("uptime");
 entry("sync");
+entry("sem_init"); # new
+entry("sem_down"); # new
+entry("sem_up"); # new
 entry("trace"); # new
