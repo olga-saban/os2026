@@ -186,3 +186,8 @@ void            virtio_disk_intr(void);
 
 // number of elements in fixed-size array
 #define NELEM(x) (sizeof(x) / sizeof((x)[0]))
+
+// copy-on-write
+void            kref_inc(void *);
+int             kref_get(void *);
+int             cowfault(pagetable_t, uint64);

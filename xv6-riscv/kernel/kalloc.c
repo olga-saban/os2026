@@ -23,6 +23,10 @@ struct {
   struct run *freelist;
 } kmem;
 
+// one reference count per physical page (protected by kmem.lock)
+#define PGINDEX(pa) (((uint64)(pa) - KERNBASE) / PGSIZE)
+int refcnt[(PHYSTOP - KERNBASE) / PGSIZE];
+
 void
 kinit()
 {
@@ -35,8 +39,10 @@ freerange(void *pa_start, void *pa_end)
 {
   char *p;
   p = (char *)PGROUNDUP((uint64)pa_start);
-  for (; p + PGSIZE <= (char *)pa_end; p += PGSIZE)
+  for(; p + PGSIZE <= (char*)pa_end; p += PGSIZE){
+    refcnt[PGINDEX(p)] = 1; // kfree() drops it to 0 and really frees the page
     kfree(p);
+  }
 }
 
 // Free the page of physical memory pointed at by pa,
@@ -50,6 +56,14 @@ kfree(void *pa)
 
   if (((uint64)pa % PGSIZE) != 0 || (char *)pa < end || (uint64)pa >= PHYSTOP)
     panic("kfree");
+
+  // A shared page is freed only when the last reference goes away.
+  acquire(&kmem.lock);
+  if(--refcnt[PGINDEX(pa)] > 0){
+    release(&kmem.lock);
+    return;
+  }
+  release(&kmem.lock);
 
   // Fill with junk to catch dangling refs.
   memset(pa, 1, PGSIZE);
@@ -72,11 +86,31 @@ kalloc(void)
 
   acquire(&kmem.lock);
   r = kmem.freelist;
-  if (r)
+  if(r){
     kmem.freelist = r->next;
-  release(&kmem.lock);
+    refcnt[PGINDEX(r)] = 1; // a fresh page has exactly one user
+  }release(&kmem.lock);
 
   if (r)
     memset((char *)r, 5, PGSIZE); // fill with junk
   return (void *)r;
+}
+
+// One more process now maps this page.
+void
+kref_inc(void *pa)
+{
+  acquire(&kmem.lock);
+  refcnt[PGINDEX(pa)]++;
+  release(&kmem.lock);
+}
+
+// How many processes map this page?
+int
+kref_get(void *pa)
+{
+  acquire(&kmem.lock);
+  int n = refcnt[PGINDEX(pa)];
+  release(&kmem.lock);
+  return n;
 }
