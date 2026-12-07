@@ -67,6 +67,7 @@ sys_sbrk(void)
 uint64
 sys_pause(void)
 {
+  backtrace(); // new
   int n;
   uint ticks0;
 
@@ -118,4 +119,30 @@ sys_trace(void)
   argint(0, &mask);
   myproc()->trace_mask = mask;
   return 0;
+}
+
+// sigalarm(n, fn): call fn every n timer ticks (n = 0 switches the alarm off).
+uint64
+sys_sigalarm(void)
+{
+  int n;
+  uint64 fn;
+  argint(0, &n);
+  argaddr(1, &fn);
+  struct proc *p = myproc();
+  p->alarm_interval = n;
+  p->alarm_handler = fn;
+  p->alarm_ticks = 0;
+  p->alarm_running = 0;
+  return 0;
+}
+
+// sigreturn(): restore the registers saved when the alarm fired.
+uint64
+sys_sigreturn(void)
+{
+  struct proc *p = myproc();
+  *p->trapframe = p->alarm_saved;   // epc, sp, ra, a0... exactly as they were
+  p->alarm_running = 0;             // the handler may run again
+  return p->trapframe->a0;          // syscall() writes this into a0: keep the old a0
 }

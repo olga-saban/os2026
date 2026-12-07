@@ -147,6 +147,8 @@ UPROGS=\
 	$U/_grind\
 	$U/_wc\
 	$U/_zombie\
+	$U/_alarmtest\
+	$U/_bttest\
 	$U/_semtest\
 	$U/_mix\
 	$U/_trace\

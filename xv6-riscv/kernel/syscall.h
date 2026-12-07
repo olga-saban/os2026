@@ -26,3 +26,5 @@
 #define SYS_sem_init 24 // new
 #define SYS_sem_down 25 // new
 #define SYS_sem_up 26 // new
+#define SYS_sigalarm 27 // new
+#define SYS_sigreturn 28 // new

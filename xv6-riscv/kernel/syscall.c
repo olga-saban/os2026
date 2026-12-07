@@ -103,6 +103,8 @@ extern uint64 sys_link(void);
 extern uint64 sys_mkdir(void);
 extern uint64 sys_close(void);
 extern uint64 sys_sync(void);
+extern uint64 sys_sigalarm(void); // new
+extern uint64 sys_sigreturn(void); // new
 extern uint64 sys_sem_init(void); // new
 extern uint64 sys_sem_down(void); // new
 extern uint64 sys_sem_up(void); // new
@@ -134,6 +136,8 @@ static uint64 (*syscalls[])(void) = {
   [SYS_mkdir]   = sys_mkdir,
   [SYS_close]   = sys_close,
   [SYS_sync]    = sys_sync,
+  [SYS_sigalarm] = sys_sigalarm, // new
+  [SYS_sigreturn] = sys_sigreturn, // new
   [SYS_sem_init] = sys_sem_init, // new
   [SYS_sem_down] = sys_sem_down, // new
   [SYS_sem_up] = sys_sem_up, // new

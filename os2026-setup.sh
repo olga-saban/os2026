@@ -129,15 +129,13 @@ fi
 
 # ---------------------------------------------------------------- xv6
 step "3/4  xv6 in $XV6_DIR"
-if [ -d "$XV6_DIR/.git" ]; then
-  ok "already present, left as it is (your work is safe)"
+if [ -f "$XV6_DIR/Makefile" ] && [ -d "$XV6_DIR/kernel" ] && [ -d "$XV6_DIR/user" ]; then
+  ok "xv6 source files already present, left untouched"
 elif [ $CHECK_ONLY -eq 1 ]; then
   fail "$XV6_DIR does not exist, run the script without --check"; exit 1
 else
-  git clone -q "$XV6_URL" "$XV6_DIR" || { fail "git clone failed (internet?)"; exit 1; }
-  git -C "$XV6_DIR" -c advice.detachedHead=false checkout -q "$XV6_REV" \
-    && git -C "$XV6_DIR" switch -q -c lab \
-    && ok "downloaded, revision $XV6_REV, branch lab"
+  fail "xv6 source files not found. Please check the folder manually."
+  exit 1
 fi
 
 # ---------------------------------------------------------------- build + boot

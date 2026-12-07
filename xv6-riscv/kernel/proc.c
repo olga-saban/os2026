@@ -123,6 +123,7 @@ allocproc(void)
 
 found:
   p->pid = allocpid();
+  p->alarm_interval = 0; p->alarm_ticks = 0; p->alarm_running = 0; p->alarm_handler = 0; // new
   p->state = USED;
 
   // Allocate a trapframe page.

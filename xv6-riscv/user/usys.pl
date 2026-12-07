@@ -43,6 +43,8 @@ entry("sbrk");
 entry("pause");
 entry("uptime");
 entry("sync");
+entry("sigalarm"); # new
+entry("sigreturn"); # new
 entry("sem_init"); # new
 entry("sem_down"); # new
 entry("sem_up"); # new
